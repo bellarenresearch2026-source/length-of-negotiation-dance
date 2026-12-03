@@ -85,9 +85,9 @@
   <h3>Purpose and procedures</h3>
   <p>We would like to invite you to participate in a study which explores behavior and perception during interpersonal interactions. The task given in this study is not difficult, challenging or tiring. In this online study, you will participate in a task and give us your opinions on the task.</p>
   <h3>Procedure</h3>
-  <p>You will read a scenario and then answer some questions. In total, the study will take approximately 4 minutes.</p>
+  <p>You will read a scenario and then answer some questions. In total, the study will take approximately 3 minutes.</p>
   <h3>Compensation for participation</h3>
-  <p>You will be compensated $0.80 for your time.</p>
+  <p>You will be compensated $0.60 for your time.</p>
   <h3>Potential risks</h3>
   <p>This procedure has no known risks greater than those of ordinary daily life.</p>
   <h3>Potential benefits</h3>
@@ -433,9 +433,8 @@ const COMPLETION_URL = 'https://connect.cloudresearch.com/participant/project/C2
       id_source: urlId ? 'url' : 'typed',
       assignment_id: params.assignmentId || '',
       project_id: params.projectId || '',
-      condition: condition + ' offers / ' + power + ' power',
-      offers_exchanged: Number(condition),
-      vendor_power: power,
+      power: power,
+      number: Number(condition),
       assignment: assignment,
       gender: g ? g.value : '',
       age: document.getElementById('age').value,
