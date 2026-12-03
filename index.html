@@ -141,6 +141,27 @@
   <div class="nav"><button class="next" id="q-next">NEXT &gt;&gt;</button></div>
 </section>
 
+<!-- 6b. Vendor perceptions (transcript not shown) -->
+<section class="page" id="p-vendor">
+  <div id="vblock"></div>
+  <p class="err" id="v-err">Please answer every question before continuing.</p>
+  <div class="nav"><button class="next" id="v-next">NEXT &gt;&gt;</button></div>
+</section>
+
+<!-- 6c. Length vs. expectation -->
+<section class="page" id="p-length">
+  <div id="lblock"></div>
+  <p class="err" id="l-err">Please answer the question before continuing.</p>
+  <div class="nav"><button class="next" id="l-next">NEXT &gt;&gt;</button></div>
+</section>
+
+<!-- 6d. Manipulation check: vendor power -->
+<section class="page" id="p-mc">
+  <div id="mcblock"></div>
+  <p class="err" id="mc-err">Please answer the question before continuing.</p>
+  <div class="nav"><button class="next" id="mc-next">NEXT &gt;&gt;</button></div>
+</section>
+
 <!-- 7. Exit questions -->
 <section class="page" id="p-exit">
   <h2>Exit Questions</h2>
@@ -182,7 +203,7 @@
 <script>
 /* ===================== SETTINGS: edit these ===================== */
 // Your Apps Script web app link (Deploy > Manage deployments), ending in /exec
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzw8g_ZSYMlbkKZPDrB4H1iqEtB2Xt7rTc89IK0J4LI7GtKed4xYyJXqpxmKdQ4sbSmyA/exec';
+const SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
 const CONTACT_EMAIL = 'zhiying.ren@duke.edu';
 const COMPLETION_URL = 'https://connect.cloudresearch.com/participant/project/C2456E4FD5/complete';
 /* ================================================================ */
@@ -221,27 +242,28 @@ const COMPLETION_URL = 'https://connect.cloudresearch.com/participant/project/C2
 
   // Vendor power manipulation, shown as a bold paragraph under the negotiation instructions
   const POWER_TEXT = {
-    low: 'Before the negotiation, you learned that the supplier does not have any other potential clients lined up and urgently needs a contract.',
+    low: 'Before the negotiation, you learned from an industry contact that the supplier has no other potential clients and urgently needs to secure a contract.',
     control: '',
-    high: 'Before the negotiation, you learned that the supplier has many companies reaching out to them for their services.'
+    high: 'Before the negotiation, you learned from an industry contact that the supplier has many other potential clients and is in no rush to secure a contract.'
   };
 
   const SCALE = ['1 = Not at all', '2', '3', '4 = Moderately', '5', '6', '7 = Very much'];
+  // Page with the transcript: satisfaction (one block)
   const BLOCKS = [
-    [['q_relationship_satisfaction', 'Are you satisfied with your relationship with the vendor?']],
-    [['q_outcome_satisfaction', 'Are you satisfied with the outcome of the negotiation?']],
     [
-      ['q_determined', 'The vendor was determined during the negotiation.'],
-      ['q_persistent', 'The vendor was persistent during the negotiation.'],
-      ['q_came_back', 'The vendor came back to my request even after it was turned down.']
-    ],
-    [
-      ['q_agreement_important', 'It seems important to the vendor to reach an agreement with me.'],
-      ['q_cares_closing', 'The vendor cares a lot about closing this deal.'],
-      ['q_own_goal', 'The vendor prioritizes their own goal.'],
-      ['q_max_outcome', 'The vendor focuses on maximizing their own outcome.']
+      ['q_relationship_satisfaction', 'Are you satisfied with your relationship with the vendor?'],
+      ['q_outcome_satisfaction', 'Are you satisfied with the outcome of the negotiation?']
     ]
   ];
+  // Next page: person focus (first 2) vs. deal focus (last 2)
+  const VENDOR_ITEMS = [
+    ['v_cares_about_me', 'The vendor cares about working with me in particular.'],
+    ['v_values_me_partner', 'The vendor values me as a partner, not just as a source of business.'],
+    ['v_focus_agreement', 'The vendor is focused on reaching an agreement.'],
+    ['v_deal_regardless', 'The vendor mainly cares about getting the deal done, regardless of who it is with.']
+  ];
+  const LEN_SCALE = ['1 = Much shorter than I expected', '2', '3', '4 = About what I expected', '5', '6', '7 = Much longer than I expected'];
+  const LEN_ITEMS = [['len_vs_expectation', 'Compared to what you expected, how long was this negotiation in terms of the number of offers exchanged?']];
 
   const params = Object.fromEntries(new URLSearchParams(location.search));
   const OFFER_LEVELS = ['2', '4', '6'], POWER_LEVELS = ['low', 'control', 'high'];
@@ -293,17 +315,40 @@ const COMPLETION_URL = 'https://connect.cloudresearch.com/participant/project/C2
       ]).catch(() => applyCondition(
         OFFER_LEVELS[Math.floor(Math.random() * 3)], POWER_LEVELS[Math.floor(Math.random() * 3)], 'random-browser'));
 
-  // Rating blocks for the questions page
-  document.getElementById('qblocks').innerHTML = BLOCKS.map(items =>
-    '<div class="block"><p class="remind">Remember, you are the Procurement Manager.</p>' +
+  // Rating blocks: questions page and manipulation-check page
+  const blockHtml = (items, scale, first) =>
+    '<div class="block"' + (first ? ' style="margin-top:0;padding-top:0;border-top:0"' : '') + '><p class="remind">Remember, you are the Procurement Manager.</p>' +
     '<p>Based on what you read, please select the response that most accurately reflects your opinion:</p>' +
-    '<p class="legend">1 = Not at all · 4 = Moderately · 7 = Very much</p>' +
-    '<table class="scale"><thead><tr><th class="item"></th>' + SCALE.map(s => '<th>' + s + '</th>').join('') + '</tr></thead><tbody>' +
+    '<p class="legend">' + scale.filter(s => s.includes('=')).join(' · ') + '</p>' +
+    '<table class="scale"><thead><tr><th class="item"></th>' + scale.map(s => '<th>' + s + '</th>').join('') + '</tr></thead><tbody>' +
     items.map(([id, text]) => '<tr data-q="' + id + '"><td class="item">' + esc(text) + '</td>' +
-      SCALE.map((s, i) => '<td class="opt" data-l="' + (i + 1) + '"><input type="radio" name="' + id + '" value="' + (i + 1) + '" aria-label="' + esc(text) + ': ' + s + '"></td>').join('') +
+      scale.map((s, i) => '<td class="opt" data-l="' + (i + 1) + '"><input type="radio" name="' + id + '" value="' + (i + 1) + '" aria-label="' + esc(text) + ': ' + s + '"></td>').join('') +
       '</tr>').join('') +
-    '</tbody></table></div>'
-  ).join('');
+    '</tbody></table></div>';
+  document.getElementById('qblocks').innerHTML = BLOCKS.map(items => blockHtml(items, SCALE, false)).join('');
+
+  const MC_SCALE = ['1 = No power at all', '2', '3', '4 = Moderate power', '5', '6', '7 = A great deal of power'];
+  const MC_ITEMS = [['mc_vendor_power', 'How much power do you think the vendor had in this negotiation?']];
+  document.getElementById('mcblock').innerHTML = blockHtml(MC_ITEMS, MC_SCALE, true);
+  document.getElementById('vblock').innerHTML = blockHtml(VENDOR_ITEMS, SCALE, true);
+  document.getElementById('lblock').innerHTML = blockHtml(LEN_ITEMS, LEN_SCALE, true);
+
+  // Clear a row's "unanswered" highlight as soon as it is answered.
+  document.addEventListener('change', e => {
+    const tr = e.target.closest && e.target.closest('tr.missing');
+    if (tr) tr.classList.remove('missing');
+  });
+
+  // Reads every rating row in a container; returns how many are unanswered.
+  function collect(containerId) {
+    let missing = 0;
+    document.querySelectorAll('#' + containerId + ' tr[data-q]').forEach(tr => {
+      const c = tr.querySelector('input:checked');
+      tr.classList.toggle('missing', !c);
+      if (c) answers[tr.dataset.q] = Number(c.value); else missing++;
+    });
+    return missing;
+  }
 
   function show(id) {
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === id));
@@ -345,15 +390,31 @@ const COMPLETION_URL = 'https://connect.cloudresearch.com/participant/project/C2
   }));
 
   document.getElementById('q-next').addEventListener('click', () => {
-    let missing = 0;
-    document.querySelectorAll('#qblocks tr[data-q]').forEach(tr => {
-      const c = tr.querySelector('input:checked');
-      tr.classList.toggle('missing', !c);
-      if (c) answers[tr.dataset.q] = Number(c.value); else missing++;
-    });
+    const missing = collect('qblocks');
     document.getElementById('q-err').classList.toggle('on', missing > 0);
     if (missing) return;
     t.questionsEnd = Date.now();
+    show('p-vendor');
+  });
+
+  document.getElementById('v-next').addEventListener('click', () => {
+    const missing = collect('vblock');
+    document.getElementById('v-err').classList.toggle('on', missing > 0);
+    if (missing) return;
+    show('p-length');
+  });
+
+  document.getElementById('l-next').addEventListener('click', () => {
+    const missing = collect('lblock');
+    document.getElementById('l-err').classList.toggle('on', missing > 0);
+    if (missing) return;
+    show('p-mc');
+  });
+
+  document.getElementById('mc-next').addEventListener('click', () => {
+    const missing = collect('mcblock');
+    document.getElementById('mc-err').classList.toggle('on', missing > 0);
+    if (missing) return;
     show('p-exit');
   });
 
