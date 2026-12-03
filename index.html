@@ -1,0 +1,430 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 10.7px 0.0px; line-height: 18.4px; font: 16.0px Helvetica; color: #000000; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="utf-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;Study&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="robots" content="noindex"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1">  * { box-sizing: border-box; }</span></p>
+<p class="p1"><span class="s1">  body { margin: 0; background: #f4f5f7; color: #1d1d1f; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }</span></p>
+<p class="p1"><span class="s1">  header { background: #012169; color: #fff; text-align: center; padding: 18px 16px; }</span></p>
+<p class="p1"><span class="s1">  header .t1 { font-size: 22px; font-weight: 700; letter-spacing: .02em; }</span></p>
+<p class="p1"><span class="s1">  header .t2 { font-size: 15px; letter-spacing: .02em; opacity: .9; }</span></p>
+<p class="p1"><span class="s1">  main { max-width: 760px; margin: 0 auto; background: #fff; min-height: calc(100vh - 80px); padding: 32px clamp(16px, 5vw, 48px) 48px; }</span></p>
+<p class="p1"><span class="s1">  h2 { font-size: 22px; margin: 0 0 16px; }</span></p>
+<p class="p1"><span class="s1">  h3 { font-size: 17px; margin: 22px 0 4px; }</span></p>
+<p class="p1"><span class="s1">  p { margin: 0 0 12px; }</span></p>
+<p class="p1"><span class="s1">  .page { display: none; }</span></p>
+<p class="p1"><span class="s1">  .page.on { display: block; }</span></p>
+<p class="p1"><span class="s1">  .nav { display: flex; justify-content: flex-end; margin-top: 32px; }</span></p>
+<p class="p1"><span class="s1">  button.next { font-family: inherit; font-size: 16px; font-weight: 600; min-height: 46px; padding: 0 28px; border: 0; border-radius: 4px; background: #012169; color: #fff; cursor: pointer; }</span></p>
+<p class="p1"><span class="s1">  button.next:disabled { opacity: .5; cursor: default; }</span></p>
+<p class="p1"><span class="s1">  a.next-link { display: inline-flex; align-items: center; min-height: 46px; padding: 0 28px; border-radius: 4px; background: #012169; color: #fff; font-weight: 600; text-decoration: none; }</span></p>
+<p class="p1"><span class="s1">  a.next-link[hidden] { display: none; }</span></p>
+<p class="p1"><span class="s1">  button.next[hidden] { display: none; }</span></p>
+<p class="p1"><span class="s1">  button.next:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #4a90e2; outline-offset: 2px; }</span></p>
+<p class="p1"><span class="s1">  .err { color: #b00020; font-size: 15px; margin-top: 12px; display: none; }</span></p>
+<p class="p1"><span class="s1">  .err.on { display: block; }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  /* iMessage-style transcript: YOU on the right in green, vendor on the left in gray */</span></p>
+<p class="p1"><span class="s1">  .chat { display: flex; flex-direction: column; gap: 10px; }</span></p>
+<p class="p1"><span class="s1">  .msg { display: flex; flex-direction: column; max-width: 78%; }</span></p>
+<p class="p1"><span class="s1">  .msg.you { align-self: flex-end; align-items: flex-end; }</span></p>
+<p class="p1"><span class="s1">  .msg.them { align-self: flex-start; align-items: flex-start; }</span></p>
+<p class="p1"><span class="s1">  .msg .who { font-size: 12px; color: #6e6e73; margin: 0 10px 3px; }</span></p>
+<p class="p1"><span class="s1">  .bub { padding: 9px 14px; border-radius: 18px; font-size: 16px; line-height: 1.4; }</span></p>
+<p class="p1"><span class="s1">  .you .bub { background: #34c759; color: #fff; border-bottom-right-radius: 5px; }</span></p>
+<p class="p1"><span class="s1">  .them .bub { background: #e9e9eb; color: #1d1d1f; border-bottom-left-radius: 5px; }</span></p>
+<p class="p1"><span class="s1">  .msg.fade { animation: fade .35s ease-out both; }</span></p>
+<p class="p1"><span class="s1">  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }</span></p>
+<p class="p1"><span class="s1">  .typing { display: inline-flex; gap: 4px; padding: 13px 14px; }</span></p>
+<p class="p1"><span class="s1">  .typing i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .35; animation: blink 1.2s infinite; }</span></p>
+<p class="p1"><span class="s1">  .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }</span></p>
+<p class="p1"><span class="s1">  @keyframes blink { 50% { opacity: .9; } }</span></p>
+<p class="p1"><span class="s1">  #static { padding-bottom: 8px; }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  .block { margin-top: 32px; padding-top: 24px; border-top: 1px solid #e3e5e8; }</span></p>
+<p class="p1"><span class="s1">  .remind { font-weight: 700; }</span></p>
+<p class="p1"><span class="s1">  .scale { width: 100%; border-collapse: collapse; margin-top: 8px; table-layout: fixed; }</span></p>
+<p class="p1"><span class="s1">  .scale th { font-size: 13px; font-weight: 500; color: #555; padding: 6px 2px; text-align: center; vertical-align: bottom; }</span></p>
+<p class="p1"><span class="s1">  .scale th.item, .scale td.item { width: 40%; text-align: left; }</span></p>
+<p class="p1"><span class="s1">  .scale td { padding: 10px 2px; text-align: center; border-top: 1px solid #eef0f2; }</span></p>
+<p class="p1"><span class="s1">  .scale td.item { font-size: 16px; padding-right: 12px; }</span></p>
+<p class="p1"><span class="s1">  .scale input { width: 22px; height: 22px; cursor: pointer; }</span></p>
+<p class="p1"><span class="s1">  .scale tr.missing td { background: #fff4f4; }</span></p>
+<p class="p1"><span class="s1">  .choices label { display: block; padding: 6px 0; cursor: pointer; }</span></p>
+<p class="p1"><span class="s1">  .choices input { width: 20px; height: 20px; margin-right: 10px; vertical-align: -4px; }</span></p>
+<p class="p1"><span class="s1">  input[type=number], textarea { font: inherit; font-size: 16px; width: 100%; max-width: 420px; padding: 10px; border: 1px solid #c8ccd1; border-radius: 4px; }</span></p>
+<p class="p1"><span class="s1">  textarea { max-width: 100%; min-height: 110px; }</span></p>
+<p class="p1"><span class="s1">  .field { margin-bottom: 22px; }</span></p>
+<p class="p1"><span class="s1">  .field &gt; .q { display: block; font-weight: 600; margin-bottom: 6px; }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  .legend { display: none; font-size: 14px; color: #555; }</span></p>
+<p class="p1"><span class="s1">  @media (max-width: 600px) {</span></p>
+<p class="p1"><span class="s1">    .legend { display: block; }</span></p>
+<p class="p1"><span class="s1">    .scale thead { display: none; }</span></p>
+<p class="p1"><span class="s1">    .scale, .scale tbody, .scale tr { display: block; width: 100%; }</span></p>
+<p class="p1"><span class="s1">    .scale tr { padding: 12px 0; border-top: 1px solid #eef0f2; }</span></p>
+<p class="p1"><span class="s1">    .scale td { border: 0; padding: 2px 0; }</span></p>
+<p class="p1"><span class="s1">    .scale td.item { display: block; width: 100%; padding-bottom: 8px; }</span></p>
+<p class="p1"><span class="s1">    .scale td.opt { display: inline-block; width: 14.28%; font-size: 12px; color: #555; }</span></p>
+<p class="p1"><span class="s1">    .scale td.opt::after { content: attr(data-l); display: block; }</span></p>
+<p class="p1"><span class="s1">  }</span></p>
+<p class="p1"><span class="s1">  @media (max-width: 600px) { .msg { max-width: 88%; } }</span></p>
+<p class="p1"><span class="s1">  @media (prefers-reduced-motion: reduce) { .msg.fade, .typing i { animation: none; } }</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;header&gt;&lt;div class="t1"&gt;DUKE&lt;/div&gt;&lt;div class="t2"&gt;Fuqua School of Business&lt;/div&gt;&lt;/header&gt;</span></p>
+<p class="p1"><span class="s1">&lt;main&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;!-- 1. Consent --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;section class="page on" id="p-consent"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h2&gt;Consent Form&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h3&gt;Purpose and procedures&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;We would like to invite you to participate in a study which explores behavior and perception during interpersonal interactions. The task given in this study is not difficult, challenging or tiring. In this online study, you will participate in a task and give us your opinions on the task.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h3&gt;Procedure&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;You will read a scenario and then answer some questions. In total, the study will take approximately 4 minutes.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h3&gt;Compensation for participation&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;You will be compensated $0.80 for your time.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h3&gt;Potential risks&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;This procedure has no known risks greater than those of ordinary daily life.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h3&gt;Potential benefits&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;This study explores an area that has not been previously examined by prior management and psychology research. It has the potential to provide new data to the existing literature and serve as the basis for future research.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h3&gt;Confidentiality&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;All data collected will remain completely anonymous. No identifying information will be recorded or shared. Any information obtained in this study will remain strictly confidential and will be used for research purposes only.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h3&gt;Participation and withdrawal&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;Your participation is totally voluntary. This means that you may withdraw from the study at any time you wish to do so without any negative consequence.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h3&gt;Questions and concerns&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;Please direct your questions to Bella Ren at &lt;span id="contact"&gt;&lt;/span&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h3&gt;Declaration&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;I fully understand the contents of this consent form and agree to participate in this study. I also agree not to disclose the details of the study to other parties.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="nav"&gt;&lt;button class="next" data-go="p-overview"&gt;NEXT &amp;gt;&amp;gt;&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;!-- 2. Overview --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;section class="page" id="p-overview"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h2&gt;Overview&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;Please read the following instructions carefully.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;On the following pages, you will read about a negotiation scenario and answer some questions about it.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="nav"&gt;&lt;button class="next" data-go="p-scenario"&gt;NEXT &amp;gt;&amp;gt;&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;!-- 3. Scenario --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;section class="page" id="p-scenario"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h2&gt;Negotiation instructions&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;You are the procurement manager at a mid-sized consumer goods company. Your company needs a new supplier of packaging materials for its main product line. After evaluating several vendors, you have identified one supplier you would like to work with. Based on your company’s budget and the prices of recent contracts, you think you can agree to an annual contract value between $700,000 and $850,000.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p id="power-note" hidden&gt;&lt;strong&gt;&lt;/strong&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="nav"&gt;&lt;button class="next" data-go="p-instr"&gt;NEXT &amp;gt;&amp;gt;&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;!-- 4. Instructions --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;section class="page" id="p-instr"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h2&gt;Instructions&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;On the next page you will read a transcript from a prior negotiation.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;Please read the transcript carefully and take the perspective of the procurement manager in this negotiation. We will ask you some questions after you have read the transcript.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="nav"&gt;&lt;button class="next" data-go="p-transcript"&gt;NEXT &amp;gt;&amp;gt;&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;!-- 5. Transcript (unfolds line by line; Next appears at the end) --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;section class="page" id="p-transcript"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div id="live" class="chat" aria-live="polite"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="nav"&gt;&lt;button class="next" id="t-next" data-go="p-questions" hidden&gt;NEXT &amp;gt;&amp;gt;&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;!-- 6. Questions (transcript shown again on top, as in the original) --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;section class="page" id="p-questions"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div id="static" class="chat"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div id="qblocks"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p class="err" id="q-err"&gt;Please answer every question before continuing.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="nav"&gt;&lt;button class="next" id="q-next"&gt;NEXT &amp;gt;&amp;gt;&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;!-- 7. Exit questions --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;section class="page" id="p-exit"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h2&gt;Exit Questions&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="field" id="cid-field" hidden&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;label class="q" for="cid"&gt;Please enter your Connect ID:&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;input type="text" id="cid" autocomplete="off" spellcheck="false"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div class="q"&gt;What gender do you identify as?&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div class="choices"&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;label&gt;&lt;input type="radio" name="gender" value="Woman"&gt;Woman&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;label&gt;&lt;input type="radio" name="gender" value="Man"&gt;Man&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;label&gt;&lt;input type="radio" name="gender" value="Non-binary"&gt;Non-binary&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;label&gt;&lt;input type="radio" name="gender" value="Not listed"&gt;Not listed&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;label class="q" for="age"&gt;Please enter your age:&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;input type="number" id="age" min="18" max="120" inputmode="numeric"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;label class="q" for="comments"&gt;Please add any additional comments below:&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;textarea id="comments"&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p class="err" id="x-err"&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="nav"&gt;&lt;button class="next" id="submit"&gt;SUBMIT&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;!-- 8. Done --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;section class="page" id="p-done"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;h2&gt;Thank you!&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;Your response has been recorded.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p id="done-link" hidden&gt;You will be returned to CloudResearch Connect in a few seconds. If nothing happens, click the button below.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;p&gt;&lt;a id="done-a" class="next-link" href="#" hidden&gt;Complete the study &amp;gt;&amp;gt;&lt;/a&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;/main&gt;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">/* ===================== SETTINGS: edit these ===================== */</span></p>
+<p class="p1"><span class="s1">// Your Apps Script web app link (Deploy &gt; Manage deployments), ending in /exec</span></p>
+<p class="p1"><span class="s1">const SCRIPT_URL = ' https://script.google.com/macros/s/AKfycbzw8g_ZSYMlbkKZPDrB4H1iqEtB2Xt7rTc89IK0J4LI7GtKed4xYyJXqpxmKdQ4sbSmyA/exec';</span></p>
+<p class="p1"><span class="s1">const CONTACT_EMAIL = 'zhiying.ren@duke.edu';</span></p>
+<p class="p1"><span class="s1">const COMPLETION_URL = 'https://connect.cloudresearch.com/participant/project/C2456E4FD5/complete';</span></p>
+<p class="p1"><span class="s1">/* ================================================================ */</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">{</span></p>
+<p class="p1"><span class="s1">  const LINE_MS = 2250;  // time between transcript lines (matches the original survey's pacing)</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  const INTRO = [</span></p>
+<p class="p1"><span class="s1">    ['you', 'Hi.'],</span></p>
+<p class="p1"><span class="s1">    ['them', 'Hello. I want to talk more about the packaging contract.'],</span></p>
+<p class="p1"><span class="s1">    ['you', 'Do you have any other questions about our needs?'],</span></p>
+<p class="p1"><span class="s1">    ['them', 'No, I’ve learned what I need to know about it and I would like to talk about the price.']</span></p>
+<p class="p1"><span class="s1">  ];</span></p>
+<p class="p1"><span class="s1">  const CLOSE = [['you', 'Ok, I can accept $790,000.'], ['them', 'Deal.']];</span></p>
+<p class="p1"><span class="s1">  const OFFERS = {</span></p>
+<p class="p1"><span class="s1">    '2': [</span></p>
+<p class="p1"><span class="s1">      ['you', 'How about $700,000 a year?'],</span></p>
+<p class="p1"><span class="s1">      ['them', 'That’s too low for me. Could you do $790,000?']</span></p>
+<p class="p1"><span class="s1">    ],</span></p>
+<p class="p1"><span class="s1">    '4': [</span></p>
+<p class="p1"><span class="s1">      ['you', 'How about $700,000 a year?'],</span></p>
+<p class="p1"><span class="s1">      ['them', 'That’s too low for me. Could you do $880,000?'],</span></p>
+<p class="p1"><span class="s1">      ['you', 'Well, how about $750,000?'],</span></p>
+<p class="p1"><span class="s1">      ['them', 'That’s still too low for me. How about $790,000?']</span></p>
+<p class="p1"><span class="s1">    ],</span></p>
+<p class="p1"><span class="s1">    '6': [</span></p>
+<p class="p1"><span class="s1">      ['you', 'How about $700,000 a year?'],</span></p>
+<p class="p1"><span class="s1">      ['them', 'That’s too low for me. Could you do $880,000?'],</span></p>
+<p class="p1"><span class="s1">      ['you', 'Well, how about $740,000?'],</span></p>
+<p class="p1"><span class="s1">      ['them', 'That’s still too low for me. How about $830,000?'],</span></p>
+<p class="p1"><span class="s1">      ['you', 'I can’t do that, but I can do $765,000.'],</span></p>
+<p class="p1"><span class="s1">      ['them', 'Alright, I will make another concession: $790,000.']</span></p>
+<p class="p1"><span class="s1">    ]</span></p>
+<p class="p1"><span class="s1">  };</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  // Vendor power manipulation, shown as a bold paragraph under the negotiation instructions</span></p>
+<p class="p1"><span class="s1">  const POWER_TEXT = {</span></p>
+<p class="p1"><span class="s1">    low: 'Before the negotiation, you learned that the supplier does not have any other potential clients lined up and urgently needs a contract.',</span></p>
+<p class="p1"><span class="s1">    control: '',</span></p>
+<p class="p1"><span class="s1">    high: 'Before the negotiation, you learned that the supplier has many companies reaching out to them for their services.'</span></p>
+<p class="p1"><span class="s1">  };</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  const SCALE = ['1 = Not at all', '2', '3', '4 = Moderately', '5', '6', '7 = Very much'];</span></p>
+<p class="p1"><span class="s1">  const BLOCKS = [</span></p>
+<p class="p1"><span class="s1">    [['q_relationship_satisfaction', 'Are you satisfied with your relationship with the vendor?']],</span></p>
+<p class="p1"><span class="s1">    [['q_outcome_satisfaction', 'Are you satisfied with the outcome of the negotiation?']],</span></p>
+<p class="p1"><span class="s1">    [</span></p>
+<p class="p1"><span class="s1">      ['q_determined', 'The vendor was determined during the negotiation.'],</span></p>
+<p class="p1"><span class="s1">      ['q_persistent', 'The vendor was persistent during the negotiation.'],</span></p>
+<p class="p1"><span class="s1">      ['q_came_back', 'The vendor came back to my request even after it was turned down.']</span></p>
+<p class="p1"><span class="s1">    ],</span></p>
+<p class="p1"><span class="s1">    [</span></p>
+<p class="p1"><span class="s1">      ['q_agreement_important', 'It seems important to the vendor to reach an agreement with me.'],</span></p>
+<p class="p1"><span class="s1">      ['q_cares_closing', 'The vendor cares a lot about closing this deal.'],</span></p>
+<p class="p1"><span class="s1">      ['q_own_goal', 'The vendor prioritizes their own goal.'],</span></p>
+<p class="p1"><span class="s1">      ['q_max_outcome', 'The vendor focuses on maximizing their own outcome.']</span></p>
+<p class="p1"><span class="s1">    ]</span></p>
+<p class="p1"><span class="s1">  ];</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  const params = Object.fromEntries(new URLSearchParams(location.search));</span></p>
+<p class="p1"><span class="s1">  const OFFER_LEVELS = ['2', '4', '6'], POWER_LEVELS = ['low', 'control', 'high'];</span></p>
+<p class="p1"><span class="s1">  // CloudResearch Connect adds ?participantId=...&amp;assignmentId=...&amp;projectId=... to the link.</span></p>
+<p class="p1"><span class="s1">  const urlId = String(params.participantId || params.PROLIFIC_PID || params.workerId || '').trim();</span></p>
+<p class="p1"><span class="s1">  // Fallback: if the ID didn't come through the link, ask for it on the exit page.</span></p>
+<p class="p1"><span class="s1">  if (!urlId) document.getElementById('cid-field').hidden = false;</span></p>
+<p class="p1"><span class="s1">  // Condition: set once assignment arrives (see assign() below)</span></p>
+<p class="p1"><span class="s1">  let condition = '', power = '', assignment = '', lines = [];</span></p>
+<p class="p1"><span class="s1">  const t = { start: Date.now() };</span></p>
+<p class="p1"><span class="s1">  const answers = {};</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  const esc = s =&gt; String(s).replace(/[&amp;&lt;&gt;"']/g, c =&gt; ({ '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '"': '&amp;quot;', "'": '&amp;#39;' }[c]));</span></p>
+<p class="p1"><span class="s1">  const who = s =&gt; s === 'you' ? 'Procurement manager (YOU)' : 'Vendor';</span></p>
+<p class="p1"><span class="s1">  const lineHtml = (l, fade) =&gt; '&lt;div class="msg ' + l[0] + (fade ? ' fade' : '') + '"&gt;&lt;span class="who"&gt;' + who(l[0]) + '&lt;/span&gt;&lt;div class="bub"&gt;' + esc(l[1]) + '&lt;/div&gt;&lt;/div&gt;';</span></p>
+<p class="p1"><span class="s1">  const typingHtml = side =&gt; '&lt;div class="msg ' + side + ' fade" id="typing"&gt;&lt;span class="who"&gt;' + who(side) + '&lt;/span&gt;&lt;div class="bub typing" aria-label="typing"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;';</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  document.getElementById('contact').textContent = CONTACT_EMAIL;</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  function applyCondition(o, p, how) {</span></p>
+<p class="p1"><span class="s1">    if (condition) return;   // keep the first assignment; never switch mid-survey</span></p>
+<p class="p1"><span class="s1">    condition = OFFERS[o] ? o : '4';</span></p>
+<p class="p1"><span class="s1">    power = POWER_TEXT.hasOwnProperty(p) ? p : 'control';</span></p>
+<p class="p1"><span class="s1">    assignment = how;</span></p>
+<p class="p1"><span class="s1">    lines = INTRO.concat(OFFERS[condition], CLOSE);</span></p>
+<p class="p1"><span class="s1">    const note = document.getElementById('power-note');</span></p>
+<p class="p1"><span class="s1">    note.firstElementChild.textContent = POWER_TEXT[power];</span></p>
+<p class="p1"><span class="s1">    note.hidden = !POWER_TEXT[power];</span></p>
+<p class="p1"><span class="s1">    document.getElementById('static').innerHTML = lines.map(l =&gt; lineHtml(l, false)).join('');</span></p>
+<p class="p1"><span class="s1">    // Remember the condition for this browser tab, so reloading the page doesn't reassign.</span></p>
+<p class="p1"><span class="s1">    try { sessionStorage.setItem('cell', JSON.stringify([condition, power, assignment])); } catch (e) {}</span></p>
+<p class="p1"><span class="s1">  }</span></p>
+<p class="p1"><span class="s1">  let saved = null;</span></p>
+<p class="p1"><span class="s1">  try { saved = JSON.parse(sessionStorage.getItem('cell') || 'null'); } catch (e) {}</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  // Assignment: ?v=4&amp;p=high previews one cell; otherwise ask the backend (balanced random blocks).</span></p>
+<p class="p1"><span class="s1">  // If the backend can't be reached within 8 s, fall back to simple random assignment in the browser.</span></p>
+<p class="p1"><span class="s1">  const pv = OFFER_LEVELS.includes(params.v) ? params.v : '', pp = POWER_LEVELS.includes(params.p) ? params.p : '';</span></p>
+<p class="p1"><span class="s1">  const assigned = (pv || pp)</span></p>
+<p class="p1"><span class="s1">    ? Promise.resolve(applyCondition(pv || '4', pp || 'control', 'preview'))</span></p>
+<p class="p1"><span class="s1">    : saved</span></p>
+<p class="p1"><span class="s1">    ? Promise.resolve(applyCondition(saved[0], saved[1], saved[2]))</span></p>
+<p class="p1"><span class="s1">    : Promise.race([</span></p>
+<p class="p1"><span class="s1">        fetch(SCRIPT_URL + '?action=assign', { cache: 'no-store' }).then(r =&gt; r.json()).then(d =&gt; {</span></p>
+<p class="p1"><span class="s1">          if (!d || !d.ok) throw new Error('bad response');</span></p>
+<p class="p1"><span class="s1">          applyCondition(d.offers, d.power, 'random');</span></p>
+<p class="p1"><span class="s1">        }),</span></p>
+<p class="p1"><span class="s1">        new Promise((_, rej) =&gt; setTimeout(() =&gt; rej(new Error('timeout')), 8000))</span></p>
+<p class="p1"><span class="s1">      ]).catch(() =&gt; applyCondition(</span></p>
+<p class="p1"><span class="s1">        OFFER_LEVELS[Math.floor(Math.random() * 3)], POWER_LEVELS[Math.floor(Math.random() * 3)], 'random-browser'));</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  // Rating blocks for the questions page</span></p>
+<p class="p1"><span class="s1">  document.getElementById('qblocks').innerHTML = BLOCKS.map(items =&gt;</span></p>
+<p class="p1"><span class="s1">    '&lt;div class="block"&gt;&lt;p class="remind"&gt;Remember, you are the Procurement Manager.&lt;/p&gt;' +</span></p>
+<p class="p1"><span class="s1">    '&lt;p&gt;Based on what you read, please select the response that most accurately reflects your opinion:&lt;/p&gt;' +</span></p>
+<p class="p1"><span class="s1">    '&lt;p class="legend"&gt;1 = Not at all · 4 = Moderately · 7 = Very much&lt;/p&gt;' +</span></p>
+<p class="p1"><span class="s1">    '&lt;table class="scale"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th class="item"&gt;&lt;/th&gt;' + SCALE.map(s =&gt; '&lt;th&gt;' + s + '&lt;/th&gt;').join('') + '&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;' +</span></p>
+<p class="p1"><span class="s1">    items.map(([id, text]) =&gt; '&lt;tr data-q="' + id + '"&gt;&lt;td class="item"&gt;' + esc(text) + '&lt;/td&gt;' +</span></p>
+<p class="p1"><span class="s1">      SCALE.map((s, i) =&gt; '&lt;td class="opt" data-l="' + (i + 1) + '"&gt;&lt;input type="radio" name="' + id + '" value="' + (i + 1) + '" aria-label="' + esc(text) + ': ' + s + '"&gt;&lt;/td&gt;').join('') +</span></p>
+<p class="p1"><span class="s1">      '&lt;/tr&gt;').join('') +</span></p>
+<p class="p1"><span class="s1">    '&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;'</span></p>
+<p class="p1"><span class="s1">  ).join('');</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  function show(id) {</span></p>
+<p class="p1"><span class="s1">    document.querySelectorAll('.page').forEach(p =&gt; p.classList.toggle('on', p.id === id));</span></p>
+<p class="p1"><span class="s1">    window.scrollTo(0, 0);</span></p>
+<p class="p1"><span class="s1">    if (id === 'p-transcript') playTranscript();</span></p>
+<p class="p1"><span class="s1">    if (id === 'p-questions') t.questions = Date.now();</span></p>
+<p class="p1"><span class="s1">  }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  function playTranscript() {</span></p>
+<p class="p1"><span class="s1">    t.transcript = Date.now();</span></p>
+<p class="p1"><span class="s1">    const live = document.getElementById('live');</span></p>
+<p class="p1"><span class="s1">    live.innerHTML = '';</span></p>
+<p class="p1"><span class="s1">    let i = 0;</span></p>
+<p class="p1"><span class="s1">    // Each message appears LINE_MS after the previous one; "typing" dots fill the gap.</span></p>
+<p class="p1"><span class="s1">    (function step() {</span></p>
+<p class="p1"><span class="s1">      const ty = document.getElementById('typing');</span></p>
+<p class="p1"><span class="s1">      if (ty) ty.remove();</span></p>
+<p class="p1"><span class="s1">      live.insertAdjacentHTML('beforeend', lineHtml(lines[i], true));</span></p>
+<p class="p1"><span class="s1">      live.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });</span></p>
+<p class="p1"><span class="s1">      i++;</span></p>
+<p class="p1"><span class="s1">      if (i &lt; lines.length) {</span></p>
+<p class="p1"><span class="s1">        setTimeout(() =&gt; live.insertAdjacentHTML('beforeend', typingHtml(lines[i][0])), Math.min(700, LINE_MS / 3));</span></p>
+<p class="p1"><span class="s1">        setTimeout(step, LINE_MS);</span></p>
+<p class="p1"><span class="s1">      } else {</span></p>
+<p class="p1"><span class="s1">        setTimeout(() =&gt; { document.getElementById('t-next').hidden = false; }, LINE_MS);</span></p>
+<p class="p1"><span class="s1">      }</span></p>
+<p class="p1"><span class="s1">    })();</span></p>
+<p class="p1"><span class="s1">  }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  document.querySelectorAll('button[data-go]').forEach(b =&gt; b.addEventListener('click', async () =&gt; {</span></p>
+<p class="p1"><span class="s1">    if (b.dataset.go === 'p-questions') t.transcriptEnd = Date.now();</span></p>
+<p class="p1"><span class="s1">    if (b.dataset.go === 'p-overview') answers.consent = 'agreed';</span></p>
+<p class="p1"><span class="s1">    if (b.dataset.go === 'p-scenario' &amp;&amp; !condition) {   // wait for assignment if it isn't back yet</span></p>
+<p class="p1"><span class="s1">      b.disabled = true; b.textContent = 'LOADING…';</span></p>
+<p class="p1"><span class="s1">      await assigned;</span></p>
+<p class="p1"><span class="s1">      b.disabled = false; b.textContent = 'NEXT &gt;&gt;';</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    show(b.dataset.go);</span></p>
+<p class="p1"><span class="s1">  }));</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  document.getElementById('q-next').addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1">    let missing = 0;</span></p>
+<p class="p1"><span class="s1">    document.querySelectorAll('#qblocks tr[data-q]').forEach(tr =&gt; {</span></p>
+<p class="p1"><span class="s1">      const c = tr.querySelector('input:checked');</span></p>
+<p class="p1"><span class="s1">      tr.classList.toggle('missing', !c);</span></p>
+<p class="p1"><span class="s1">      if (c) answers[tr.dataset.q] = Number(c.value); else missing++;</span></p>
+<p class="p1"><span class="s1">    });</span></p>
+<p class="p1"><span class="s1">    document.getElementById('q-err').classList.toggle('on', missing &gt; 0);</span></p>
+<p class="p1"><span class="s1">    if (missing) return;</span></p>
+<p class="p1"><span class="s1">    t.questionsEnd = Date.now();</span></p>
+<p class="p1"><span class="s1">    show('p-exit');</span></p>
+<p class="p1"><span class="s1">  });</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">  document.getElementById('submit').addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1">    const btn = document.getElementById('submit');</span></p>
+<p class="p1"><span class="s1">    const err = document.getElementById('x-err');</span></p>
+<p class="p1"><span class="s1">    const g = document.querySelector('input[name=gender]:checked');</span></p>
+<p class="p1"><span class="s1">    if (!urlId &amp;&amp; !document.getElementById('cid').value.trim()) {</span></p>
+<p class="p1"><span class="s1">      err.textContent = 'Please enter your Connect ID.';</span></p>
+<p class="p1"><span class="s1">      err.classList.add('on');</span></p>
+<p class="p1"><span class="s1">      document.getElementById('cid').focus();</span></p>
+<p class="p1"><span class="s1">      return;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    const payload = Object.assign({}, answers, {</span></p>
+<p class="p1"><span class="s1">      participant_id: urlId || document.getElementById('cid').value.trim(),</span></p>
+<p class="p1"><span class="s1">      id_source: urlId ? 'url' : 'typed',</span></p>
+<p class="p1"><span class="s1">      assignment_id: params.assignmentId || '',</span></p>
+<p class="p1"><span class="s1">      project_id: params.projectId || '',</span></p>
+<p class="p1"><span class="s1">      condition: condition + ' offers / ' + power + ' power',</span></p>
+<p class="p1"><span class="s1">      offers_exchanged: Number(condition),</span></p>
+<p class="p1"><span class="s1">      vendor_power: power,</span></p>
+<p class="p1"><span class="s1">      assignment: assignment,</span></p>
+<p class="p1"><span class="s1">      gender: g ? g.value : '',</span></p>
+<p class="p1"><span class="s1">      age: document.getElementById('age').value,</span></p>
+<p class="p1"><span class="s1">      comments: document.getElementById('comments').value,</span></p>
+<p class="p1"><span class="s1">      sec_transcript: Math.round(((t.transcriptEnd || 0) - (t.transcript || 0)) / 1000),</span></p>
+<p class="p1"><span class="s1">      sec_questions: Math.round(((t.questionsEnd || 0) - (t.questions || 0)) / 1000),</span></p>
+<p class="p1"><span class="s1">      sec_total: Math.round((Date.now() - t.start) / 1000),</span></p>
+<p class="p1"><span class="s1">      started_at: new Date(t.start).toISOString(),</span></p>
+<p class="p1"><span class="s1">      user_agent: navigator.userAgent,</span></p>
+<p class="p1"><span class="s1">      url_params: JSON.stringify(params)</span></p>
+<p class="p1"><span class="s1">    });</span></p>
+<p class="p1"><span class="s1">    btn.disabled = true; btn.textContent = 'SAVING…'; err.classList.remove('on');</span></p>
+<p class="p1"><span class="s1">    const fail = () =&gt; {</span></p>
+<p class="p1"><span class="s1">      btn.disabled = false; btn.textContent = 'SUBMIT';</span></p>
+<p class="p1"><span class="s1">      err.textContent = 'Your response could not be saved. Please check your connection and press Submit again.';</span></p>
+<p class="p1"><span class="s1">      err.classList.add('on');</span></p>
+<p class="p1"><span class="s1">    };</span></p>
+<p class="p1"><span class="s1">    // Sent as text/plain so the browser makes a simple request with no Google sign-in involved.</span></p>
+<p class="p1"><span class="s1">    fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })</span></p>
+<p class="p1"><span class="s1">      .then(r =&gt; r.json())</span></p>
+<p class="p1"><span class="s1">      .then(d =&gt; {</span></p>
+<p class="p1"><span class="s1">        if (!d || !d.ok) throw new Error((d &amp;&amp; d.error) || 'save failed');</span></p>
+<p class="p1"><span class="s1">        if (/^https:\/\//.test(COMPLETION_URL)) {</span></p>
+<p class="p1"><span class="s1">          const a = document.getElementById('done-a');</span></p>
+<p class="p1"><span class="s1">          a.href = COMPLETION_URL;</span></p>
+<p class="p1"><span class="s1">          a.hidden = false;</span></p>
+<p class="p1"><span class="s1">          document.getElementById('done-link').hidden = false;</span></p>
+<p class="p1"><span class="s1">          setTimeout(() =&gt; { location.href = COMPLETION_URL; }, 3000);  // automatic return to Connect</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1">        show('p-done');</span></p>
+<p class="p1"><span class="s1">      })</span></p>
+<p class="p1"><span class="s1">      .catch(fail);</span></p>
+<p class="p1"><span class="s1">  });</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
