@@ -42,7 +42,7 @@
   .typing i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .35; animation: blink 1.2s infinite; }
   .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
   @keyframes blink { 50% { opacity: .9; } }
-  #static { padding-bottom: 8px; }
+  .static-copy { padding-bottom: 8px; }
 
   .block { margin-top: 32px; padding-top: 24px; border-top: 1px solid #e3e5e8; }
   .remind { font-weight: 700; }
@@ -135,14 +135,15 @@
 
 <!-- 6. Questions (transcript shown again on top, as in the original) -->
 <section class="page" id="p-questions">
-  <div id="static" class="chat"></div>
+  <div id="static" class="chat static-copy"></div>
   <div id="qblocks"></div>
   <p class="err" id="q-err">Please answer every question before continuing.</p>
   <div class="nav"><button class="next" id="q-next">NEXT &gt;&gt;</button></div>
 </section>
 
-<!-- 6b. Vendor perceptions (transcript not shown) -->
+<!-- 6b. Vendor perceptions (transcript shown on top) -->
 <section class="page" id="p-vendor">
+  <div class="chat static-copy"></div>
   <div id="vblock"></div>
   <p class="err" id="v-err">Please answer every question before continuing.</p>
   <div class="nav"><button class="next" id="v-next">NEXT &gt;&gt;</button></div>
@@ -150,6 +151,7 @@
 
 <!-- 6c. Length vs. expectation -->
 <section class="page" id="p-length">
+  <div class="chat static-copy"></div>
   <div id="lblock"></div>
   <p class="err" id="l-err">Please answer the question before continuing.</p>
   <div class="nav"><button class="next" id="l-next">NEXT &gt;&gt;</button></div>
@@ -157,6 +159,7 @@
 
 <!-- 6d. Manipulation check: vendor power -->
 <section class="page" id="p-mc">
+  <div class="chat static-copy"></div>
   <div id="mcblock"></div>
   <p class="err" id="mc-err">Please answer the question before continuing.</p>
   <div class="nav"><button class="next" id="mc-next">NEXT &gt;&gt;</button></div>
@@ -292,7 +295,8 @@ const COMPLETION_URL = 'https://connect.cloudresearch.com/participant/project/C2
     const note = document.getElementById('power-note');
     note.firstElementChild.textContent = POWER_TEXT[power];
     note.hidden = !POWER_TEXT[power];
-    document.getElementById('static').innerHTML = lines.map(l => lineHtml(l, false)).join('');
+    const copy = lines.map(l => lineHtml(l, false)).join('');
+    document.querySelectorAll('.static-copy').forEach(el => { el.innerHTML = copy; });
     // Remember the condition for this browser tab, so reloading the page doesn't reassign.
     try { sessionStorage.setItem('cell', JSON.stringify([condition, power, assignment])); } catch (e) {}
   }
@@ -329,9 +333,9 @@ const COMPLETION_URL = 'https://connect.cloudresearch.com/participant/project/C2
 
   const MC_SCALE = ['1 = No power at all', '2', '3', '4 = Moderate power', '5', '6', '7 = A great deal of power'];
   const MC_ITEMS = [['mc_vendor_power', 'How much power do you think the vendor had in this negotiation?']];
-  document.getElementById('mcblock').innerHTML = blockHtml(MC_ITEMS, MC_SCALE, true);
-  document.getElementById('vblock').innerHTML = blockHtml(VENDOR_ITEMS, SCALE, true);
-  document.getElementById('lblock').innerHTML = blockHtml(LEN_ITEMS, LEN_SCALE, true);
+  document.getElementById('mcblock').innerHTML = blockHtml(MC_ITEMS, MC_SCALE, false);
+  document.getElementById('vblock').innerHTML = blockHtml(VENDOR_ITEMS, SCALE, false);
+  document.getElementById('lblock').innerHTML = blockHtml(LEN_ITEMS, LEN_SCALE, false);
 
   // Clear a row's "unanswered" highlight as soon as it is answered.
   document.addEventListener('change', e => {
